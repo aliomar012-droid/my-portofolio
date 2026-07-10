@@ -1,0 +1,98 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000000; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#canvas-container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+#intro-overlay {
+    position: absolute;
+    top: 80%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    pointer-events: none; 
+    transition: opacity 1s ease;
+}
+
+.hint-text {
+    color: rgba(255, 255, 255, 0.4); 
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    animation: pulse 2s infinite alternate; 
+}
+
+@keyframes pulse {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.8; }
+}
+
+#portfolio-interface {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    text-align: center;
+    transition: opacity 0.8s ease;
+}
+
+.welcome-box h2 {
+    color: #ffffff;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+    letter-spacing: 1px;
+}
+
+#enter-btn {
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #000;
+    background: #00f2fe;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    transition: all 0.3s ease;
+}
+
+#enter-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0, 242, 254, 0.8);
+    background: #fff;
+}
+/* ضبط أبعاد النصوص والأزرار على الشاشات الصغيرة والموبايل */
+@media (max-width: 768px) {
+    .hint-text {
+        font-size: 0.9rem;
+        padding: 0 20px;
+        text-align: center;
+    }
+
+    .welcome-box h2 {
+        font-size: 1.5rem;
+    }
+
+    #enter-btn {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+}
